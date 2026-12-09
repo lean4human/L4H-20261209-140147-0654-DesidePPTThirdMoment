@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-140147-0654-DesidePPTThirdMoment",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every positive integer $d$, does every density matrix on $\\mathbb{C}^d\\otimes\\mathbb{C}^d$ with positive partial transpose satisfy the third-moment realignment bound (D17)?\n\n$$\n3r_1r_2-2r_3+\\left|w_1^3-3w_1w_2+2w_3\\right|\\le 1.\n$$\n\nA PPT state with left-hand side strictly greater than one would violate the separability bound.",
+          "title": "Does the Deside–Kala–Cerf third-moment realignment criterion detect PPT entanglement?",
+          "value": "A violation of (D17) by a PPT state certifies entanglement in a case the PPT criterion and the second-moment realignment criterion both leave undetected."
+        },
+        "zh": {
+          "statement": "对每个正整数 $d$，在 $\\mathbb{C}^d\\otimes\\mathbb{C}^d$ 上，所有具有正部分转置（PPT）的密度矩阵是否都满足三阶重排矩判据 (D17) 的上界？\n\n$$\n3r_1r_2-2r_3+\\left|w_1^3-3w_1w_2+2w_3\\right|\\le 1.\n$$\n\n若一个 PPT 态使左端严格大于 $1$，该态就违反了可分性界。",
+          "title": "Deside–Kala–Cerf 三阶重排矩判据能否检测 PPT 纠缠？",
+          "value": "若 PPT 态违反 (D17)，三阶重排矩判据就能检测出 PPT 判据和二阶重排矩判据均未发现的纠缠。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Serge Deside",
+          "Vojtěch Kala",
+          "Nicolas J. Cerf"
+        ],
+        "locator": "arXiv:2611.17021v1, § VI, p. 11, on higher-order realignment criteria versus PPT, specialized to equation (D17) in Appendix D, p. 15, with finite equal local dimensions.",
+        "path": "README.md",
+        "prior_credit": "Deside, Kala, and Cerf derive the separability bound (D17) in Appendix D. Appendix F gives the proof, credited to John Martin, that PPT implies the second-order bound (29). The TrureTuring contributors refute the (D17) implication in DesidePPTThirdMoment.result with a PPT state in equal local dimension four.",
+        "revision": "3b2dda1c9192f7b84b1d3c585fd44877b15b59cc",
+        "sha256": "397d5fa3c893475be55e3488564f928609b9d6dd4f489487fd4d5420b797ee04"
+      },
+      "state": "preparing",
+      "target_digest": "41031da1d60675477d43baaded8e7809c30b362da6b37f275c3eea72bc068be7"
+    }
+  }
 }

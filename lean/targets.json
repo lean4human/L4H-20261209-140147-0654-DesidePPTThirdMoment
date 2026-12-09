@@ -24,6 +24,30 @@
           "value": "若 PPT 态违反 (D17)，三阶重排矩判据就能检测出 PPT 判据和二阶重排矩判据均未发现的纠缠。"
         }
       },
+      "review": {
+        "boundary_cases": "The scope admits d = 1, singular states and equality at the bound. The positivity guard excludes d = 0, and the trace condition excludes the zero state.",
+        "correspondence": {
+          "conclusion": "The entire expression 3r₁r₂ − 2r₃ + |w₁³ − 3w₁w₂ + 2w₃| must be at most 1. To negate the implication one admissible state must have value strictly above 1.",
+          "correspondence": "The Lean proposition preserves the state and dimension quantifiers, the exact basis reindexing, the two families of moments, all three state premises and the non-strict bound with its absolute value.",
+          "definitions": "The product bases identify the two equal complex spaces. Equations (4), (15) and (16) give the realignment and both families of moments. Appendix A gives reality of the weak power traces.",
+          "hypotheses": "For every positive natural d, quantify over every complex bipartite matrix in equal local dimension d. Require positive semidefiniteness, trace one and positive semidefiniteness after transpose on the second factor.",
+          "reviewer": "site-review-Qc1yskH2PiZPbJqCgJUVcxMNkwKtC4jhYIZ_uh2g0YM",
+          "scope": "The frozen question is the finite equal-factor case of (D17). The paper gives (D18) and poses separate comparisons between criteria. The archive records its own questions about (D18), smaller equal dimensions and the Gaussian family.",
+          "source_statement": "The source is the higher-order PPT question in § VI of arXiv:2611.17021v1, p. 11, specialized to (D17) in Appendix D, p. 15, on finite equal local factors."
+        },
+        "dependencies": "Mathlib supplies the finite matrix, positivity, trace and Hermitian spectrum definitions. The paper correspondence comes from §§ II–III and Appendices A and D. The disproof cites the pinned TrureTuring result.",
+        "domains": "The matrices have complex coefficients and row and column indices Fin d × Fin d, for every positive natural d and the fixed product-basis convention.",
+        "evidence": {
+          "audit_sha256": "54a2cf96d4bfba9716031cc1b94e10c3adfbf4f747b41b9599c52990fed19463",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4c7bb6cac6abfd263b4a324db5c90531ed31ad3c23ca576a72c0d5a79c706d2b"
+        },
+        "nonvacuity": "The first product-basis projector is trace-one PPT at every positive d and attains 1. The fixed dimension-four witness satisfies the same state premises and exceeds 1.",
+        "preparer": "site-publication-3b2dda1c9192f7b84b1d3c585fd44877b15b59cc",
+        "reviewer": "site-review-Qc1yskH2PiZPbJqCgJUVcxMNkwKtC4jhYIZ_uh2g0YM",
+        "source_sha256": "397d5fa3c893475be55e3488564f928609b9d6dd4f489487fd4d5420b797ee04",
+        "target_digest": "41031da1d60675477d43baaded8e7809c30b362da6b37f275c3eea72bc068be7"
+      },
       "source": {
         "authors": [
           "Serge Deside",
@@ -36,7 +60,7 @@
         "revision": "3b2dda1c9192f7b84b1d3c585fd44877b15b59cc",
         "sha256": "397d5fa3c893475be55e3488564f928609b9d6dd4f489487fd4d5420b797ee04"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "41031da1d60675477d43baaded8e7809c30b362da6b37f275c3eea72bc068be7"
     }
   }

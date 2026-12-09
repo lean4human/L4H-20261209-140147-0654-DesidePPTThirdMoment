@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $d$, does every density matrix on $\\mathbb{C}^d\\otimes\\mathbb{C}^d$ with positive partial transpose satisfy the third-moment realignment bound (D17)?",
+      "id": "equal-finite-dimensions",
+      "lean_fragment": "  ∀ (d : ℕ), 0 < d → ∀ (ρ : DesideKalaCerf.BipartiteMatrix d),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The density matrix $\\rho$ is positive semidefinite and has trace one.",
+      "id": "density-matrix",
+      "lean_fragment": "    ρ.PosSemidef → ρ.trace = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its partial transpose on the second factor has entries $(\\rho^{T_B})_{(i,j),(k,\\ell)}=\\rho_{(i,\\ell),(k,j)}$ and must be positive semidefinite.",
+      "id": "partial-transpose-positivity",
+      "lean_fragment": "  fun p q => ρ (p.1, q.2) (q.1, p.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The realigned matrix is defined by $R(\\rho)_{(i,k),(j,\\ell)}=\\rho_{(i,j),(k,\\ell)}$.",
+      "id": "realignment",
+      "lean_fragment": "    DesideKalaCerf.BipartiteMatrix d :=\n  fun (i, k) (j, l) => ρ (i, j) (k, l)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$r_n=\\sum_s \\sigma_s(R(\\rho))^n$, with all singular values counted with multiplicities",
+      "id": "singular-moments",
+      "lean_fragment": "  let A := DesideKalaCerf.realign ρ\n  let h := (Matrix.posSemidef_self_mul_conjTranspose A).isHermitian\n  ∑ i : Fin (Fintype.card (Fin d × Fin d)), Real.sqrt (h.eigenvalues₀ i) ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$w_n=\\operatorname{Re}\\operatorname{Tr}(R(\\rho)^n)$. Appendix A shows that these power traces are real on density matrices.",
+      "id": "weak-moments",
+      "lean_fragment": "noncomputable def DesideKalaCerf.weakMoment {d : ℕ} (ρ : DesideKalaCerf.BipartiteMatrix d)\n    (n : ℕ) : ℝ :=\n  (Matrix.trace (DesideKalaCerf.realign ρ ^ n)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3r_1r_2-2r_3+\\left|w_1^3-3w_1w_2+2w_3\\right|\\le 1.",
+      "id": "d17-bound",
+      "lean_fragment": "  3 * r 1 * r 2 - 2 * r 3 + |w 1 ^ 3 - 3 * w 1 * w 2 + 2 * w 3|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A PPT state with left-hand side strictly greater than one would violate the separability bound.",
+      "id": "counterexample-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 0 < d → ∀ (ρ : DesideKalaCerf.BipartiteMatrix d),\n    ρ.PosSemidef → ρ.trace = 1 → (DesideKalaCerf.partialTranspose ρ).PosSemidef →\n      DesideKalaCerf.criterion ρ ≤ 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3b2dda1c9192f7b84b1d3c585fd44877b15b59cc",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the finite equal-factor (D17) question as a universal PPT implication. One strict violation by an admissible state refutes the implication and establishes PPT entanglement detection by (D17).",
+      "credit": "Deside, Kala and Cerf pose the higher-order question in § VI and prove the (D17) separability bound. The acknowledgments credit John Martin with the second-order proof reported in Appendix F. The fixed TrureTuring theorem gives the dimension-four (D17) disproof.",
+      "motivation": "Determine whether a third-order realignment inequality certifies entanglement in a state that passes PPT and, by Appendix F, the second-order realignment criterion.",
+      "statement": "For every positive integer $d$, does every density matrix on $\\mathbb{C}^d\\otimes\\mathbb{C}^d$ with positive partial transpose satisfy the third-moment realignment bound (D17)?\n\n$$\n3r_1r_2-2r_3+\\left|w_1^3-3w_1w_2+2w_3\\right|\\le 1.\n$$\n\nA PPT state with left-hand side strictly greater than one would violate the separability bound.",
+      "title": "Does the Deside–Kala–Cerf third-moment realignment criterion detect PPT entanglement?"
+    },
+    "zh": {
+      "contribution": "冻结目标把有限等局部维数下的 (D17) 写成普遍的 PPT 蕴含。一个让左端严格大于一的合格 PPT 态就能否证该蕴含，肯定回答 (D17) 能否检测 PPT 纠缠。",
+      "credit": "Serge Deside、Vojtěch Kala 和 Nicolas J. Cerf 在第 VI 节提出高阶问题，并在附录 D 推导 (D17)。致谢把附录 F 的二阶结论证明归功于 John Martin。TrureTuring 的固定声明给出局部维数四的反例。",
+      "motivation": "考察三阶重排矩判据 (D17) 能否检测通过 PPT 检验的纠缠态。附录 F 表明这些态也满足二阶矩判据。",
+      "statement": "对每个正整数 $d$，在 $\\mathbb{C}^d\\otimes\\mathbb{C}^d$ 上，所有具有正部分转置（PPT）的密度矩阵是否都满足三阶重排矩判据 (D17) 的上界？\n\n$$\n3r_1r_2-2r_3+\\left|w_1^3-3w_1w_2+2w_3\\right|\\le 1.\n$$\n\n若一个 PPT 态使左端严格大于 $1$，该态就违反了可分性界。",
+      "title": "Deside–Kala–Cerf 三阶重排矩判据能否检测 PPT 纠缠？"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-140147-0654-DesidePPTThirdMoment",
+  "review_scope": {
+    "boundary_cases": "The scope admits d = 1, singular states and equality at the bound. The positivity guard excludes d = 0, and the trace condition excludes the zero state.",
+    "correspondence": {
+      "conclusion": "The entire expression 3r₁r₂ − 2r₃ + |w₁³ − 3w₁w₂ + 2w₃| must be at most 1. To negate the implication one admissible state must have value strictly above 1.",
+      "correspondence": "The Lean proposition preserves the state and dimension quantifiers, the exact basis reindexing, the two families of moments, all three state premises and the non-strict bound with its absolute value.",
+      "definitions": "The product bases identify the two equal complex spaces. Equations (4), (15) and (16) give the realignment and both families of moments. Appendix A gives reality of the weak power traces.",
+      "hypotheses": "For every positive natural d, quantify over every complex bipartite matrix in equal local dimension d. Require positive semidefiniteness, trace one and positive semidefiniteness after transpose on the second factor.",
+      "reviewer": "site-review-Qc1yskH2PiZPbJqCgJUVcxMNkwKtC4jhYIZ_uh2g0YM",
+      "scope": "The frozen question is the finite equal-factor case of (D17). The paper gives (D18) and poses separate comparisons between criteria. The archive records its own questions about (D18), smaller equal dimensions and the Gaussian family.",
+      "source_statement": "The source is the higher-order PPT question in § VI of arXiv:2611.17021v1, p. 11, specialized to (D17) in Appendix D, p. 15, on finite equal local factors."
+    },
+    "dependencies": "Mathlib supplies the finite matrix, positivity, trace and Hermitian spectrum definitions. The paper correspondence comes from §§ II–III and Appendices A and D. The disproof cites the pinned TrureTuring result.",
+    "domains": "The matrices have complex coefficients and row and column indices Fin d × Fin d, for every positive natural d and the fixed product-basis convention.",
+    "nonvacuity": "The first product-basis projector is trace-one PPT at every positive d and attains 1. The fixed dimension-four witness satisfies the same state premises and exceeds 1.",
+    "preparer": "site-publication-3b2dda1c9192f7b84b1d3c585fd44877b15b59cc",
+    "reviewer": "site-review-Qc1yskH2PiZPbJqCgJUVcxMNkwKtC4jhYIZ_uh2g0YM",
+    "source_sha256": "397d5fa3c893475be55e3488564f928609b9d6dd4f489487fd4d5420b797ee04",
+    "target_digest": "41031da1d60675477d43baaded8e7809c30b362da6b37f275c3eea72bc068be7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Serge Deside",
+      "Vojtěch Kala",
+      "Nicolas J. Cerf"
+    ],
+    "locator": "arXiv:2611.17021v1, § VI, p. 11, on higher-order realignment criteria versus PPT, specialized to equation (D17) in Appendix D, p. 15, with finite equal local dimensions.",
+    "path": "README.md",
+    "prior_credit": "Deside, Kala, and Cerf derive the separability bound (D17) in Appendix D. Appendix F gives the proof, credited to John Martin, that PPT implies the second-order bound (29). The TrureTuring contributors refute the (D17) implication in DesidePPTThirdMoment.result with a PPT state in equal local dimension four.",
+    "revision": "3b2dda1c9192f7b84b1d3c585fd44877b15b59cc",
+    "sha256": "397d5fa3c893475be55e3488564f928609b9d6dd4f489487fd4d5420b797ee04"
+  },
+  "source_digest": "397d5fa3c893475be55e3488564f928609b9d6dd4f489487fd4d5420b797ee04",
+  "sources": {
+    "README.md": {
+      "sha256": "397d5fa3c893475be55e3488564f928609b9d6dd4f489487fd4d5420b797ee04"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators ComplexOrder\n\nabbrev DesideKalaCerf.BipartiteMatrix (d : ℕ) :=\n  Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ\n\n/-- Realignment from equation (4), with the two Alice indices as the row. -/\ndef DesideKalaCerf.realign {d : ℕ} (ρ : DesideKalaCerf.BipartiteMatrix d) :\n    DesideKalaCerf.BipartiteMatrix d :=\n  fun (i, k) (j, l) => ρ (i, j) (k, l)\n\n/-- Transpose the second factor in the fixed product basis. -/\ndef DesideKalaCerf.partialTranspose {d : ℕ} (ρ : DesideKalaCerf.BipartiteMatrix d) :\n    DesideKalaCerf.BipartiteMatrix d :=\n  fun p q => ρ (p.1, q.2) (q.1, p.2)\n\n/-- Sum the nth powers of the singular values, obtained from the row Gram spectrum. -/\nnoncomputable def DesideKalaCerf.singularMoment {d : ℕ} (ρ : DesideKalaCerf.BipartiteMatrix d)\n    (n : ℕ) : ℝ :=\n  let A := DesideKalaCerf.realign ρ\n  let h := (Matrix.posSemidef_self_mul_conjTranspose A).isHermitian\n  ∑ i : Fin (Fintype.card (Fin d × Fin d)), Real.sqrt (h.eigenvalues₀ i) ^ n\n\n/-- The real part of the trace of the nth power of the realigned matrix. -/\nnoncomputable def DesideKalaCerf.weakMoment {d : ℕ} (ρ : DesideKalaCerf.BipartiteMatrix d)\n    (n : ℕ) : ℝ :=\n  (Matrix.trace (DesideKalaCerf.realign ρ ^ n)).re\n\n/-- The left-hand side of equation (D17). -/\nnoncomputable def DesideKalaCerf.criterion {d : ℕ} (ρ : DesideKalaCerf.BipartiteMatrix d) : ℝ :=\n  let r := DesideKalaCerf.singularMoment ρ\n  let w := DesideKalaCerf.weakMoment ρ\n  3 * r 1 * r 2 - 2 * r 3 + |w 1 ^ 3 - 3 * w 1 * w 2 + 2 * w 3|\n\n/-- Does the bound (D17) hold for all PPT density matrices in equal finite local dimensions? -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ), 0 < d → ∀ (ρ : DesideKalaCerf.BipartiteMatrix d),\n    ρ.PosSemidef → ρ.trace = 1 → (DesideKalaCerf.partialTranspose ρ).PosSemidef →\n      DesideKalaCerf.criterion ρ ≤ 1\n",
+    "state": "preparing",
+    "target_digest": "41031da1d60675477d43baaded8e7809c30b362da6b37f275c3eea72bc068be7"
+  },
+  "target_id": "proposition"
+}

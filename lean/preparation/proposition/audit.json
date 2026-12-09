@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The guard admits d = 1 and excludes d = 0. The common d restricts the quantifiers to two equal finite local dimensions.",
+      "clause": "equal-finite-dimensions",
+      "conclusion": "Once a matrix in the chosen dimension satisfies the density and PPT premises, the implication requires the (D17) bound.",
+      "definitions": "Using Fin d × Fin d for both rows and columns represents operators on ℂ^d ⊗ ℂ^d in a product basis.",
+      "dependencies": "The identification after (11) in § II makes R(ρ) square and allows the traces of its powers in (16).",
+      "hypotheses": "The premise 0 < d chooses positive finite dimensions. The same d occurs on Alice’s and Bob’s sides.",
+      "nonvacuity": "At each positive dimension the projector onto the first product-basis vector is a trace-one PPT state.",
+      "quantifiers": "The outer binder covers every positive natural d and the inner binder covers every complex bipartite matrix at that d.",
+      "scope_and_credit": "The paper poses the higher-order comparison with PPT in § VI. The archive fixes the finite equal-factor case of (D17).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Semidefiniteness admits singular density matrices. Exact unit trace excludes the zero matrix.",
+      "clause": "density-matrix",
+      "conclusion": "The density premises define the input states on which the subsequent PPT test and (D17) inequality are imposed.",
+      "definitions": "Matrix.PosSemidef includes Hermiticity and nonnegative quadratic forms. Matrix.trace sums the complex diagonal entries.",
+      "dependencies": "Mathlib supplies complex matrix positivity and trace. The source uses unit normalization explicitly in (F2).",
+      "hypotheses": "The input itself must be positive semidefinite and its trace must equal 1 exactly.",
+      "nonvacuity": "The diagonal rank-one projector at the first product-basis vector has trace 1 and is positive semidefinite.",
+      "quantifiers": "The two density hypotheses apply to the same input ρ for every positive dimension and every input matrix.",
+      "scope_and_credit": "The paper’s bipartite density operators are represented by these two premises, with the PPT condition imposed independently.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Partial transpose leaves product-basis diagonal projectors unchanged, and a partially transposed matrix with a kernel is allowed.",
+      "clause": "partial-transpose-positivity",
+      "conclusion": "For a state passing this test the target requires (D17). A strict violation from such a state falsifies the PPT implication.",
+      "definitions": "For p = (i,j) and q = (k,ℓ), Lean reads the entry of ρ at row (i,ℓ) and column (k,j), implementing transpose on Bob’s factor.",
+      "dependencies": "Appendix F (F1) uses the positivity of ρ^{T_B}, the same premise tested by the frozen proposition for the third-order bound.",
+      "hypotheses": "The proposition adds (DesideKalaCerf.partialTranspose ρ).PosSemidef to the two density premises.",
+      "nonvacuity": "A product-basis rank-one projector satisfies PPT, and the pinned upstream theorem uses a PPT state that strictly violates (D17).",
+      "quantifiers": "For every input ρ the function specifies every entry of its partial transpose and the PPT premise applies to that entire matrix.",
+      "scope_and_credit": "The premise is the PPT test discussed in § VI. Comparisons with the separate criteria from moments of the partial transpose are a distinct question there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For d = 1 the reshuffling fixes the sole entry. The realigned operator may be singular or non-Hermitian.",
+      "clause": "realignment",
+      "conclusion": "The same realigned operator enters its row Gram matrix for r_n and the ordinary matrix powers for w_n.",
+      "definitions": "The two Alice indices become the row and the two Bob indices become the column, with each complex entry carried over unchanged.",
+      "dependencies": "The matrix-unit map (4) sends |i⟩⟨k| ⊗ |j⟩⟨ℓ| to |i⟩⟨j| ⊗ |k⟩⟨ℓ|, giving this entry convention.",
+      "hypotheses": "Both local spaces use the same finite basis index set, so realignment has the required square shape.",
+      "nonvacuity": "The first product-basis projector becomes a square matrix with its only nonzero entry equal to 1 at the first diagonal position.",
+      "quantifiers": "The entry formula applies for every input ρ and all four local indices in Fin d.",
+      "scope_and_credit": "The definition follows Deside, Kala and Cerf’s presentation of realignment and their identification of the local spaces in § II.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated singular values contribute with their multiplicities. Zero singular values contribute zero at these positive orders.",
+      "clause": "singular-moments",
+      "conclusion": "The three resulting sums supply r₁, r₂ and r₃ in 3r₁r₂ − 2r₃.",
+      "definitions": "The square roots of the eigenvalues of R(ρ)R(ρ)* are the singular values, each raised to the moment order n.",
+      "dependencies": "Equation (15) and Appendix A (A1)–(A5) use R*R. Finite square matrices have the same Gram spectra with multiplicities on the row and column sides.",
+      "hypotheses": "The row Gram matrix is Hermitian positive semidefinite for any complex R(ρ), so the square roots are of nonnegative eigenvalues.",
+      "nonvacuity": "For the first product-basis projector the spectrum has one 1 and the remaining entries zero, giving r₁ = r₂ = r₃ = 1.",
+      "quantifiers": "The criterion evaluates the sum at n = 1, 2, 3 for each state. Each sum runs over the full d²-entry spectrum.",
+      "scope_and_credit": "The mathematical quantity is the singular power sum of § III, represented by the finite row Gram spectrum in Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula is defined even for singular or nonnormal R(ρ), and the density-matrix reality argument applies there.",
+      "clause": "weak-moments",
+      "conclusion": "The real projection keeps the values of the three real traces used in the cubic weak-moment expression in (D17).",
+      "definitions": "Lean takes the real part of the trace of the matrix power of R(ρ), representing the weak power trace in (16) as a real number.",
+      "dependencies": "Appendix A (A6)–(A12) expands the trace into a sum of squared absolute values with nonnegative weights.",
+      "hypotheses": "The same local dimension makes R(ρ) square. The original input is a positive semidefinite density matrix, for which the paper proves reality of the power trace.",
+      "nonvacuity": "The first product-basis projector realigns to a trace-one projector, with all three weak power traces equal to 1.",
+      "quantifiers": "The criterion evaluates w_n at the three positive orders 1, 2 and 3 for the same state as the singular moments.",
+      "scope_and_credit": "Deside, Kala and Cerf define the weak moments in § III and prove their reality for density operators in Appendix A.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The absolute value covers both signs and zero of the cubic. Equality at the right-hand side satisfies the inequality.",
+      "clause": "d17-bound",
+      "conclusion": "The target requires the displayed expression to be at most 1, so a value strictly above 1 certifies entanglement by (D17).",
+      "definitions": "The frozen expression uses the coefficients 3 and −2 on the singular terms and encloses the whole weak cubic in absolute value.",
+      "dependencies": "Both signs of (D16), combined with r₁ ≤ 1 for separable states, yield the absolute-value expression in (D17).",
+      "hypotheses": "Appendix D derives the inequality for separable states. The frozen proposition asks whether it also holds throughout the PPT class.",
+      "nonvacuity": "The first product-basis projector gives all six moments equal to 1, making the left-hand side 3 − 2 + |1 − 3 + 2| = 1.",
+      "quantifiers": "For every admissible state a single inequality uses the moments of that same state at orders 1 through 3.",
+      "scope_and_credit": "The original authors prove this separability bound in Appendix D. Their relaxed experimental bound (D18) has different singular moment terms.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The frozen inequality allows equality. The fixed witness uses d = 4, which satisfies the positive dimension premise.",
+      "clause": "counterexample-direction",
+      "conclusion": "A strict violation refutes the universal PPT implication and gives a positive answer to whether (D17) can detect PPT entanglement.",
+      "definitions": "A counterexample is a positive semidefinite trace-one state with positive semidefinite partial transpose and criterion value strictly above 1.",
+      "dependencies": "Equation (D17) certifies entanglement on violation. The separate Appendix F result ensures that this PPT state still passes the second-order bound (29).",
+      "hypotheses": "The same witness must satisfy all frozen state premises, including d > 0 and positivity of the partial transpose on the second factor.",
+      "nonvacuity": "The pinned theorem applies a hypothetical universal bound to its dimension-four PPT witness and contradicts the strict inequality there.",
+      "quantifiers": "The universal quantifiers over d and ρ mean that a single counterexample in one admitted dimension suffices for disproof.",
+      "scope_and_credit": "The question and separability bound are due to Deside, Kala and Cerf. TrureTuring supplies the (D17) disproof. The source credits John Martin for the Appendix F proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4c7bb6cac6abfd263b4a324db5c90531ed31ad3c23ca576a72c0d5a79c706d2b",
+  "repository": "lean4human/L4H-20261209-140147-0654-DesidePPTThirdMoment",
+  "reviewer_operation": "site-review-Qc1yskH2PiZPbJqCgJUVcxMNkwKtC4jhYIZ_uh2g0YM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README specializes the higher-order PPT question of arXiv:2611.17021v1 § VI to (D17) on finite equal local factors. The audit covers each dimension and state quantifier, both density assumptions, positivity of the partial transpose, realignment, both moment definitions, the full inequality and the direction of a counterexample. The conventions in §§ II–III and the trace reality from Appendix A identify the quantities on this domain, and the two signs of (D16) establish the absolute-value form in (D17). One strict violation under all hypotheses refutes the complete frozen implication. The distinct experimental and physical questions retain their own source coordinates.",
+  "source_digest": "397d5fa3c893475be55e3488564f928609b9d6dd4f489487fd4d5420b797ee04",
+  "target_id": "proposition"
+}

@@ -1,9 +1,8 @@
 import Target
-import DesideMoments
+import QutritGap
 
-/-- The attributed dimension-four PPT witness refutes the frozen (D17) claim. -/
+/-- A distinct dimension-three PPT witness refutes (D17). -/
 theorem wishpool_disproof : ¬ wishpool_target_prop := by
   intro h
-  obtain ⟨hρ, htrace, hppt⟩ := Deside0654.witness_ppt
-  exact (not_lt_of_ge (h 4 (by decide) Deside0654.witness hρ htrace hppt))
-    Deside0654.violation
+  obtain ⟨ρ, hρ, htrace, hppt, hstrict⟩ := DesideQutrit.qutrit_ppt_violation
+  exact (not_lt_of_ge (h 3 (by decide) ρ hρ htrace hppt)) hstrict

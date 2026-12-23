@@ -78,11 +78,4 @@ theorem violation : 1 < DesideKalaCerf.criterion witness := by
   rw [DesideKalaCerf.criterion, hr₁, hr₂, hr₃, hw₁, hw₂, hw₃, hweak, abs_of_nonneg (by norm_num)]
   linarith only [hs]
 
-/-- A PPT density matrix on two four-dimensional factors strictly violates (D17). -/
-theorem result : ¬ wishpool_target_prop := by
-  intro h
-  obtain ⟨hρ, htrace, hppt⟩ := witness_ppt
-  exact (not_lt_of_ge (h 4 (by decide) witness hρ htrace hppt)) violation
-
-
 end Deside0654
